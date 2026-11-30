@@ -14,17 +14,21 @@ export default function useApi() {
 		return config;
 	});
 
-	api.interceptors.response.use(async config => {
-		if (config.status === 401) {
-			const res = await api.post('/auth/refresh')
+	api.interceptors.response.use(
+		response => response,
+		async error => {
+			if (error.response && error.response.status === 401) {
 
-			authContext.setAccessToken(res.data.accessToken)
+				const res = await axios.post('/api/auth/refresh')
 
-			config.headers.Authorization = `Bearer ${res.data.accessToken}`
+				authContext.setAccessToken(res.data.accessToken)
 
-			return api(config)
+				error.config.headers.Authorization = `Bearer ${res.data.accessToken}`
+
+				return axios(error.config)
+			}
 		}
-	})
+	)
 
 	return api;
 }
