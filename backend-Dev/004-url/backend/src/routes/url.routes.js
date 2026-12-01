@@ -50,4 +50,23 @@ router.get("/",async function (req,res) {
     })
 })
 
+// @DELETE ye api ka use url ko delete kar ne ke liye use hota hai _________/api/url/:id
+router.delete("/:id",async function (req,res) {
+    const { id } = req.params
+    
+    const url = await urlModel.findById(id)
+
+    if (!url) {
+        return res.status(404).json({
+            message :"URL Not Found"
+        })
+    }
+
+    await urlModel.findByIdAndDelete(id)
+
+    return res.status(200).json({
+        message: "URL Deleted !"
+    })
+})
+
 export default router;
