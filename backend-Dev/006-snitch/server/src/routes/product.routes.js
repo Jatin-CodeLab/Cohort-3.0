@@ -1,7 +1,10 @@
 import { Router } from "express";
 import { authentication } from "../middleware/auth.middleware.js";
 import { createProductValidator } from "../validators/product.validator.js";
-import { createProduct } from "../controller/product.controller.js";
+import {
+	createProduct,
+	listAllProduct,
+} from "../controller/product.controller.js";
 import multer from "multer";
 
 const upload = multer({
@@ -35,5 +38,7 @@ router.post(
     createProductValidator,
 	createProduct,
 );
+
+router.get("/", authentication, listAllProduct);
 
 export default router;
